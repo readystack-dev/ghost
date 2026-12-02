@@ -2,8 +2,8 @@
   "schema": "kitforge.source_tree_hash.v1",
   "slug": "ghost",
   "repo": "https://github.com/TryGhost/Ghost",
-  "ref": "v6.79.0",
-  "commit": "11ae15f26fdd3529175cc9691b6f8c7254f7dfd5",
-  "tree_listing_sha256": "54512de499a8a964c9c32416a56c47d8e1a67ae9336ddd173964a72898d0bce0",
-  "file_count": 9648
+  "ref": "v6.80.0",
+  "commit": "d38f897b92db219433880d7da48f5eb467f4b033",
+  "tree_listing_sha256": "dfa2cb3d22336e2d9edd638c31c783eb65a198b15bf75b093297847a4a85edd7",
+  "file_count": 9841
 }

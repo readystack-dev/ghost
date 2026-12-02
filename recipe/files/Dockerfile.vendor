@@ -1,5 +1,5 @@
 # =====================================================================
-# Ghost 6.79.0 (MIT) VENDOR build on Ubuntu 24.04. Install from the npm RELEASE tarball (which
+# Ghost 6.80.0 (MIT) VENDOR build on Ubuntu 24.04. Install from the npm RELEASE tarball (which
 # ships the PRE-BUILT Ember admin + server + default themes — NO monorepo/Ember build), run
 # `pnpm install --prod` (native sharp built here in the builder; better-sqlite3 13 ships its own
 # prebuilt N-API binaries), then a LEAN non-root ubuntu:24.04 runtime with NO build toolchain.
@@ -12,9 +12,9 @@
 # recorded scan (cerodeo-v1); builder and runtime run this ONE Node build on the same
 # ubuntu:24.04 digest, so the native addons installed in the builder load in the runtime.
 # =====================================================================
-ARG GHOST_VERSION=6.79.0
-# sha256 of the npm release tarball, checked against npm's published sha512 integrity when pinned (2026-10-10; re-pinned for 6.79.0 on 2026-11-25: sha512 integrity sha512-v+wUWu3QvjgS... matched)
-ARG GHOST_SHA256=7f996c087903b0bff93fd5af228f4dec9a71c363da8d3f2ff5c619f8f9d9b53d
+ARG GHOST_VERSION=6.80.0
+# sha256 of the npm release tarball, checked against npm's published sha512 integrity when pinned (2026-10-10; re-pinned for 6.80.0 on 2026-12-02: sha512 integrity sha512-2PMdtXZVA4uD... matched)
+ARG GHOST_SHA256=48a9d950fb6e08fba2f0e186a2d1a535049fea1f1ae33d4135057dd960a8ad94
 ARG NODE_VERSION=22.23.5
 ARG NODE_SHA256=c54118104acc524633b5abe106bbf44a53126ec8b4e5fa105cb92b5d7de8a1a1
 
@@ -22,7 +22,7 @@ ARG NODE_SHA256=c54118104acc524633b5abe106bbf44a53126ec8b4e5fa105cb92b5d7de8a1a1
 # /opt/node is the full build (npm + corepack, for the builder); /opt/node-runtime is the same
 # files minus npm/npx/corepack, which Ghost never runs ("scripts": {}, entrypoint `exec node`)
 # and whose bundled dependencies carried Ghost's last fixable CVEs on the node:* base.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS nodedist
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS nodedist
 ARG NODE_VERSION
 ARG NODE_SHA256
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
@@ -40,14 +40,14 @@ RUN curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-
            /opt/node-runtime/lib/node_modules/npm /opt/node-runtime/lib/node_modules/corepack \
            /opt/node-runtime/bin/npm /opt/node-runtime/bin/npx /opt/node-runtime/bin/corepack
 
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS builder
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS builder
 ENV NODE_ENV=production
 ARG GHOST_VERSION
 ARG GHOST_SHA256
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     ca-certificates curl g++ make python3 && rm -rf /var/lib/apt/lists/*
 COPY --from=nodedist /opt/node/ /usr/local/
-# Ghost is a PNPM project (6.79.0's package.json packageManager: pnpm@12.16.1). npm mis-resolves the
+# Ghost is a PNPM project (6.80.0's package.json packageManager: pnpm@12.16.1). npm mis-resolves the
 # nested knex-migrator->knex tree -> knex-migrator crashes on the create-fixtures migration.
 # corepack activates the exact pnpm the tarball declares, producing the tree Ghost expects.
 RUN node --version && corepack enable
@@ -98,6 +98,21 @@ RUN curl -fsSL "https://registry.npmjs.org/ghost/-/ghost-${GHOST_VERSION}.tgz" -
 # (MIT), upstream's own `readdir-glob: ^4.0.0` override, and better-sqlite3 13.1.1 (was 12.11.1), which ships prebuilt
 # N-API binaries (prebuilds/linux-x64.node) and no install script ("gypfile": false), so the workspace's allowBuilds no
 # longer lists it and strictDepBuilds has nothing of it to refuse.
+# 6.80.0 (2026-12-02): checked against OSV for every package of 6.80.0's own --prod lock closure (1096 snapshots, 1066
+# registry packages): three HIGH, all fixed in the same major, so two new floors (ws, minimatch; entries below). The live
+# v6.79.0-CE-ubuntu24.04-r1 carries the same three copies. Every other floored package resolves at or above the mapped
+# version, as in 6.79.0. Replaying this kit's inject, merge and proof steps around `pnpm install --prod
+# --no-frozen-lockfile` (pnpm 12.16.1 on linux-x64, install scripts skipped, which does not change resolution) on the
+# 6.80.0 tarball moved exactly minimatch 11.0.5 -> 11.0.7 and ws 8.21.0 / 8.22.0 -> 8.23.0 against upstream's lock, and
+# nothing else; the proof passed, and OSV over node_modules/.pnpm (994 name@version entries) lists no critical or high
+# (every package.json in the tree named ws is 8.23.0; minimatch is 11.0.7, 10.2.6, 3.1.5). Moderates left: minimatch 10.2.6
+# (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4) and 11.0.7 (GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75; both fixed in 11.0.8),
+# i18next 23.16.8 (GHSA-6jcc-5g8w-32mx), fast-xml-parser 5.12.0 (GHSA-7cfw-w2rf-f3jc) and terser 5.48.0
+# (GHSA-6jpm-p5cq-9q44). New in 6.80.0: @better-auth/oauth-provider 1.7.25 (MIT); @tryghost/mongo-knex 0.13.0, mongo-utils
+# 0.7.0, nql 0.14.0 and nql-lang 0.8.0; hono 4.13.21; body-parser is no longer a direct dependency (express 4.22.3's
+# ~1.20.5 is its one requester, so the floor still resolves it to 1.20.9). package.json engines, packageManager and
+# scripts, pnpm-workspace.yaml's allowBuilds/strictDepBuilds, LICENSE (MIT), index.js and the image-size files the check
+# below requires are unchanged from 6.79.0.
 # The floors, the advisory each answers, and who requests the package in 6.75.0's --prod tree:
 #   jsonwebtoken <9.0.0 -> 9.0.3: GHSA-8cf7-32gw-wr33 / CVE-2022-23539 (HIGH), GHSA-qwph-4952-7xr6 and GHSA-hjrf-2m68-5959
 #     (MODERATE), fixed only in 9.x (GHSA-27h2-hvpr-p74q, which this note used to cite, is withdrawn). Ghost's direct
@@ -118,6 +133,15 @@ RUN curl -fsSL "https://registry.npmjs.org/ghost/-/ghost-${GHOST_VERSION}.tgz" -
 #     7.30.1 and 8.12.2; mapped to the versions 6.75.0's lock holds, 6.29.1 (@elastic/transport ^6.21.1), 7.30.1 (cheerio
 #     ^7.19.0) and 8.12.3 (jsdom ^8.9.0; Ghost's direct pin 8.12.3). Upstream's `nx>undici: 7.30.1` is a dev-tool pin (nx
 #     is not in the --prod tree) and its key name is not `undici`, so the merge keeps it.
+#   ws >=8.0.0 <8.23.0 -> 8.23.0 (6.80.0's tree): GHSA-37g9-w4hg-h9qr / CVE-2026-140009 (HIGH, every 8.x below 8.23.0;
+#     8.23.0 is the lowest 8.x OSV lists without a critical or high). Requesters: viem 2.57.13's exact "8.21.0" (through
+#     @x402/evm 2.29.0; isows 1.0.7's peer `*` takes the same copy) and @vitest/browser 4.1.12's ^8.19.0 (an optional
+#     dependency of better-auth 1.7.25 through vitest), locked at 8.21.0 and 8.22.0. No requester of another major.
+#   minimatch >=11.0.0 <11.0.7 -> 11.0.7 (6.80.0's tree): GHSA-cf2h-pxjq-68xw / CVE-2026-140008 (HIGH, 11.0.0-11.0.6; 11.0.7
+#     is the lowest 11.x OSV lists without a critical or high). Requesters: Ghost's direct glob 14.0.6 (^11.0.5) and
+#     archiver 8.0.0's readdir-glob 4.0.0 (^11.0.1), both locked at 11.0.5. editorconfig 3.0.2's ~10.2.4 (10.2.6) and
+#     glob 6.0.4 / 7.2.3's `2 || 3` / ^3.1.1 (3.1.5) do not intersect the range and keep their majors. Upstream has no
+#     minimatch override for the merge to drop.
 #
 # WHERE THESE ARE READ FROM MATTERS, and getting it wrong is SILENT. Ghost declares
 # packageManager pnpm 12 and ships a pnpm-workspace.yaml. From pnpm 10 onwards, when a
@@ -131,7 +155,7 @@ RUN curl -fsSL "https://registry.npmjs.org/ghost/-/ghost-${GHOST_VERSION}.tgz" -
 # it merges that same map into the `overrides:` block of pnpm-workspace.yaml, which is what pnpm
 # actually obeys. onlyBuiltDependencies is likewise superseded — Ghost's workspace file already
 # declares allowBuilds, which is why sharp compiles.
-RUN node -e "const f='/var/lib/ghost/current/package.json';const p=require(f);p.pnpm=p.pnpm||{};p.pnpm.overrides=Object.assign(p.pnpm.overrides||{},{'jsonwebtoken@>=0.0.0 <9.0.0':'9.0.3','follow-redirects@>=1.0.0 <1.16.2':'1.16.2','markdown-it@>=14.0.0 <14.3.3':'14.3.3','dompurify@>=3.0.0 <3.4.17':'3.4.17','zod@>=3.0.0 <4.6.6':'4.6.7','body-parser@>=1.0.0 <1.20.9':'1.20.9','multer@>=2.0.0 <2.5.0':'2.5.0','undici@>=6.0.0 <6.29.1':'6.29.1','undici@>=7.0.0 <7.30.1':'7.30.1','undici@>=8.0.0 <8.12.2':'8.12.3'});p.pnpm.onlyBuiltDependencies=['sharp','better-sqlite3'];require('fs').writeFileSync(f,JSON.stringify(p,null,2));console.log('pnpm CVE floors + build allowlist injected')"
+RUN node -e "const f='/var/lib/ghost/current/package.json';const p=require(f);p.pnpm=p.pnpm||{};p.pnpm.overrides=Object.assign(p.pnpm.overrides||{},{'jsonwebtoken@>=0.0.0 <9.0.0':'9.0.3','follow-redirects@>=1.0.0 <1.16.2':'1.16.2','markdown-it@>=14.0.0 <14.3.3':'14.3.3','dompurify@>=3.0.0 <3.4.17':'3.4.17','zod@>=3.0.0 <4.6.6':'4.6.7','body-parser@>=1.0.0 <1.20.9':'1.20.9','multer@>=2.0.0 <2.5.0':'2.5.0','undici@>=6.0.0 <6.29.1':'6.29.1','undici@>=7.0.0 <7.30.1':'7.30.1','undici@>=8.0.0 <8.12.2':'8.12.3','ws@>=8.0.0 <8.23.0':'8.23.0','minimatch@>=11.0.0 <11.0.7':'11.0.7'});p.pnpm.onlyBuiltDependencies=['sharp','better-sqlite3'];require('fs').writeFileSync(f,JSON.stringify(p,null,2));console.log('pnpm CVE floors + build allowlist injected')"
 
 # Merge the map above into pnpm-workspace.yaml's existing `overrides:` block — the file pnpm
 # 12 actually reads. Line-based on purpose: there is no YAML parser in this image, and the
@@ -152,7 +176,7 @@ RUN node -e "const a=require('image-size').imageSize,b=require('image-size/fromF
 RUN node -e 'const t=require("@tryghost/image-transform"); if(!t.canTransformFiles()) throw new Error("sharp not functional")'
 
 # ---- LEAN RUNTIME: fresh ubuntu:24.04, dist-upgraded, NO g++/make/python3 (kept in builder) ----
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS runtime
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS runtime
 ENV NODE_ENV=production \
     GHOST_CONTENT=/var/lib/ghost/content \
     paths__contentPath=/var/lib/ghost/content

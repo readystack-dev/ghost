@@ -1,9 +1,9 @@
 # =====================================================================
-# Ghost 6.79.0 (MIT) HERMETIC OFFLINE BUILD. --network=none.
+# Ghost 6.80.0 (MIT) HERMETIC OFFLINE BUILD. --network=none.
 # Reassembles the vendored built filesystem onto the PINNED ubuntu:24.04 base (Node arrives in
 # system.tar.gz; see Dockerfile.offline.pinned, which is what actually ships).
 # =====================================================================
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
 ENV NODE_ENV=production \
     GHOST_CONTENT=/var/lib/ghost/content \
     paths__contentPath=/var/lib/ghost/content \
@@ -38,12 +38,12 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # the set a generated kit carries (gen_dockerfile.label_lines). Written by scripts/kit_migrations.py;
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.title="Ghost"
-LABEL org.opencontainers.image.version="v6.79.0-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.version="v6.80.0-CE-ubuntu24.04-r1"
 LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/ghost"
 LABEL org.opencontainers.image.description="Ghost — the MIT-licensed open-source publishing platform (Node.js)."
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
-LABEL org.opencontainers.image.revision="11ae15f26fdd3529175cc9691b6f8c7254f7dfd5"
+LABEL org.opencontainers.image.revision="d38f897b92db219433880d7da48f5eb467f4b033"
 LABEL readystack.upstream.source="https://github.com/TryGhost/Ghost"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/ghost"
 LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/ghost#readme"
