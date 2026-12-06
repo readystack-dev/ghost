@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "ghost",
   "repo": "https://github.com/TryGhost/Ghost",
-  "ref": "v6.80.0",
-  "commit": "d38f897b92db219433880d7da48f5eb467f4b033",
+  "ref": "v6.81.0",
+  "commit": "48a020108dd2b375d6ca887b977635bb37e64060",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,

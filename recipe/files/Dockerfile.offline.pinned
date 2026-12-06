@@ -1,11 +1,11 @@
 # =====================================================================
-# Ghost 6.80.0 (MIT) HERMETIC OFFLINE BUILD. --network=none.
+# Ghost 6.81.0 (MIT) HERMETIC OFFLINE BUILD. --network=none.
 # Reassembles the vendored built filesystem onto the PINNED ubuntu:24.04 base — the same digest
-# Dockerfile.vendor built the runtime on. Node (the nodejs.org 22.23.5 build, sha256-pinned in
+# Dockerfile.vendor built the runtime on. Node (the nodejs.org 26.14.0 build, sha256-pinned in
 # Dockerfile.vendor) arrives inside the vendored system.tar.gz, without npm/npx/corepack.
 # =====================================================================
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
-ARG SOURCE_DATE_EPOCH=1796211966
+ARG SOURCE_DATE_EPOCH=1796397473
 ENV NODE_ENV=production \
     GHOST_CONTENT=/var/lib/ghost/content \
     paths__contentPath=/var/lib/ghost/content \
@@ -50,12 +50,12 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # the set a generated kit carries (gen_dockerfile.label_lines). Written by scripts/kit_migrations.py;
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.title="Ghost"
-LABEL org.opencontainers.image.version="v6.80.0-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.version="v6.81.0-CE-ubuntu24.04-r1"
 LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/ghost"
 LABEL org.opencontainers.image.description="Ghost — the MIT-licensed open-source publishing platform (Node.js)."
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
-LABEL org.opencontainers.image.revision="d38f897b92db219433880d7da48f5eb467f4b033"
+LABEL org.opencontainers.image.revision="48a020108dd2b375d6ca887b977635bb37e64060"
 LABEL readystack.upstream.source="https://github.com/TryGhost/Ghost"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/ghost"
 LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/ghost#readme"

@@ -6,13 +6,13 @@
 
 # Ghost: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/ghost:v6.80.0-CE-ubuntu24.04-r1`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/ghost:v6.81.0-CE-ubuntu24.04-r1`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v6.80.0-CE-ubuntu24.04-r1](https://github.com/readystack-dev/ghost/releases/tag/v6.80.0-CE-ubuntu24.04-r1)
-- Image: [`docker.io/readystack/ghost:v6.80.0-CE-ubuntu24.04-r1`](https://hub.docker.com/r/readystack/ghost/tags), manifest digest `sha256:5306e7aafdcd2f09ab8a65ffb9c6245583db91817dcf615be3f148b331c15c33`
+- Release: [v6.81.0-CE-ubuntu24.04-r1](https://github.com/readystack-dev/ghost/releases/tag/v6.81.0-CE-ubuntu24.04-r1)
+- Image: [`docker.io/readystack/ghost:v6.81.0-CE-ubuntu24.04-r1`](https://hub.docker.com/r/readystack/ghost/tags), manifest digest `sha256:84f8ea20e87ebdfe4820769d1e18c8a36370fc2400489c5d317561e837b21f0f`
 - Product page: https://readystack.dev/products/ghost
 - Source and build recipe: https://readystack.dev/products/ghost/recipe
-- Build trail: https://readystack.dev/products/ghost/trail/v6.80.0-CE-ubuntu24.04-r1
+- Build trail: https://readystack.dev/products/ghost/trail/v6.81.0-CE-ubuntu24.04-r1
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=ghost
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/TryGhost/Ghost, 
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-02 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 101 packages with copyleft licences (GPL, LGPL, MPL), 96 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-06 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+  - Docker Scout counts 102 packages with copyleft licences (GPL, LGPL, MPL), 97 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`node`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-02; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-04; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/ghost.
@@ -45,7 +45,7 @@ Ghost is distributed under its upstream licence (MIT); the kit contains upstream
 
 ## Download
 
-From the [v6.80.0-CE-ubuntu24.04-r1 release](https://github.com/readystack-dev/ghost/releases/tag/v6.80.0-CE-ubuntu24.04-r1): `ReadyStack-ghost-v6.80.0-CE-ubuntu24.04-r1.tar.gz` (528.2 MB), SHA-256 `54061e82dbc5fd34b47cb0b06ba3180e8df34494a81f3c635f1a33c09f7a540e`.
+From the [v6.81.0-CE-ubuntu24.04-r1 release](https://github.com/readystack-dev/ghost/releases/tag/v6.81.0-CE-ubuntu24.04-r1): `ReadyStack-ghost-v6.81.0-CE-ubuntu24.04-r1.tar.gz` (536.5 MB), SHA-256 `67c4924b1aa0990b7cca865df3bd506567c2b62f6010f8c9d42ae211472b0d2a`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-ghost-v6.80.0-CE-ubuntu24.04-r1.rebuild.json.sigstore ReadyStack-ghost-v6.80.0-CE-ubuntu24.04-r1.rebuild.json
+  --bundle ReadyStack-ghost-v6.81.0-CE-ubuntu24.04-r1.rebuild.json.sigstore ReadyStack-ghost-v6.81.0-CE-ubuntu24.04-r1.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-ghost-v6.80.0-CE-ubuntu24.04-r1.tar.gz
-cd v6.80.0-CE-ubuntu24.04-r1
+tar -xpzf ReadyStack-ghost-v6.81.0-CE-ubuntu24.04-r1.tar.gz
+cd v6.81.0-CE-ubuntu24.04-r1
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-ghost-v6.80.0-CE-ubuntu24.04-r1.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-ghost-v6.81.0-CE-ubuntu24.04-r1.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
