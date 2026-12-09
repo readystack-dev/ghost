@@ -1,6 +1,6 @@
-# Build kit for `readystack/ghost:v6.81.0-CE-ubuntu24.04-r1`
+# Build kit for `readystack/ghost:v6.81.0-CE-ubuntu24.04-r2`
 
-This archive rebuilds the linux/amd64 image `readystack/ghost:v6.81.0-CE-ubuntu24.04-r1` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:84f8ea20e87ebdfe4820769d1e18c8a36370fc2400489c5d317561e837b21f0f` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/ghost:v6.81.0-CE-ubuntu24.04-r2` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:89c6a56a3f98fe9ef3165ccc2edcaf48c34670896854bb0e67fb55707cc890f8` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/ghost; the product page is https://readystack.dev/products/ghost.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-ghost-v6.81.0-CE-ubuntu24.04-r1.tar.gz    # -p keeps each file's mode
-cd v6.81.0-CE-ubuntu24.04-r1
+tar -xpzf ReadyStack-ghost-v6.81.0-CE-ubuntu24.04-r2.tar.gz    # -p keeps each file's mode
+cd v6.81.0-CE-ubuntu24.04-r2
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-ghost-v6.81.0-CE-ubuntu24.04-r1.rebuild.json.sigstore https://readystack.dev/api/kit/ghost/v6.81.0-CE-ubuntu24.04-r1/files/ReadyStack-ghost-v6.81.0-CE-ubuntu24.04-r1.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-ghost-v6.81.0-CE-ubuntu24.04-r1.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-ghost-v6.81.0-CE-ubuntu24.04-r2.rebuild.json.sigstore https://readystack.dev/api/kit/ghost/v6.81.0-CE-ubuntu24.04-r2/files/ReadyStack-ghost-v6.81.0-CE-ubuntu24.04-r2.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-ghost-v6.81.0-CE-ubuntu24.04-r2.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).

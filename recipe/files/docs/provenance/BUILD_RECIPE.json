@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "ghost",
-  "image": "readystack/ghost:v6.81.0-CE-ubuntu24.04-r1",
+  "image": "readystack/ghost:v6.81.0-CE-ubuntu24.04-r2",
   "build_method": "source-rebuild-node",
   "source": {
     "repo": "https://github.com/TryGhost/Ghost",
@@ -9,13 +9,13 @@
     "artifact": "https://registry.npmjs.org/ghost/-/ghost-6.81.0.tgz",
     "node_version": "26",
     "node_dist": {
-      "version": "26.14.0",
-      "sha256": "a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c",
+      "version": "26.15.0",
+      "sha256": "a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0",
       "_note": "The official nodejs.org build node-v26.14.0-linux-x64.tar.gz; its sha256 is the one https://nodejs.org/dist/v26.14.0/SHASUMS256.txt lists. Moved from 22.23.5 by scripts/node-pin.py; the reason is recorded in _pin_reasons."
     },
     "_source_note": "PROVENANCE (acquire): the corresponding source is the TryGhost/Ghost git tag v6.81.0 (MIT), cloned --depth 1 for the source-tree-hash + CE-audit. BUILD (hand-kit Dockerfile.vendor): uses the `ghost@6.81.0` npm RELEASE tarball (registry.npmjs.org/ghost/-/ghost-6.81.0.tgz) \u2014 the canonical published BUILD of that git tag (GitHub releases carry NO assets), which ships the pre-built Ember admin + server + source/casper themes + knex migrations. node_modules is installed at vendor time via `pnpm install --prod` with the pnpm the tarball's packageManager declares (pnpm@12.16.1, through corepack; network build-time only, then hermetic). node engines ^22.23.5 || ^24.22.3 || ^26.13.1 -> the nodejs.org 22.23.5 build source.node_dist pins on ubuntu:24.04. The tarball is the npm-published distribution of the git tag; REBUILD.md documents this.",
-    "source_date_epoch": 1796397473,
-    "source_date_epoch_provenance": "the time release v6.81.0-CE-ubuntu24.04-r1 was cut (2026-12-04T15:17:53Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 48a020108dd2, dated 2026-12-03T21:58:10Z (source.commit_epoch).",
+    "source_date_epoch": 1796826529,
+    "source_date_epoch_provenance": "the time release v6.81.0-CE-ubuntu24.04-r2 was cut (2026-12-09T14:28:49Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 48a020108dd2, dated 2026-12-03T21:58:10Z (source.commit_epoch).",
     "commit": "48a020108dd2b375d6ca887b977635bb37e64060",
     "artifact_sha256": "56cacd96c84407f13ee01c541ff5b0e10424bf28626d6291071d0240bb0c2cb4",
     "source_date_epoch_basis": "release-cut",

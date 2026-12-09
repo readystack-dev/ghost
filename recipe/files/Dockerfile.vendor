@@ -15,8 +15,8 @@
 ARG GHOST_VERSION=6.81.0
 # sha256 of the npm release tarball, checked against npm's published sha512 integrity when pinned (2026-10-10; re-pinned for 6.81.0 on 2026-12-04: sha512 integrity sha512-a2IXBQDsFa0G... matched)
 ARG GHOST_SHA256=56cacd96c84407f13ee01c541ff5b0e10424bf28626d6291071d0240bb0c2cb4
-ARG NODE_VERSION=26.14.0
-ARG NODE_SHA256=a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c
+ARG NODE_VERSION=26.15.0
+ARG NODE_SHA256=a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0
 
 # ---- NODE: download, check against the release's SHASUMS256.txt AND the pin, unpack ----
 # /opt/node is the full build (npm + corepack, for the builder); /opt/node-runtime is the same
