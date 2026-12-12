@@ -5,7 +5,7 @@
 # Dockerfile.vendor) arrives inside the vendored system.tar.gz, without npm/npx/corepack.
 # =====================================================================
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
-ARG SOURCE_DATE_EPOCH=1796826529
+ARG SOURCE_DATE_EPOCH=1797063890
 ENV NODE_ENV=production \
     GHOST_CONTENT=/var/lib/ghost/content \
     paths__contentPath=/var/lib/ghost/content \
@@ -50,7 +50,7 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # the set a generated kit carries (gen_dockerfile.label_lines). Written by scripts/kit_migrations.py;
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.title="Ghost"
-LABEL org.opencontainers.image.version="v6.81.0-CE-ubuntu24.04-r2"
+LABEL org.opencontainers.image.version="v6.81.0-CE-ubuntu24.04-r3"
 LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/ghost"
 LABEL org.opencontainers.image.description="Ghost — the MIT-licensed open-source publishing platform (Node.js)."
